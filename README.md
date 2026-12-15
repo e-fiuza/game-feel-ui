@@ -32,11 +32,11 @@
 
 ---
 
-**AI-generated frontends work, but they often feel lifeless—pages look static, clicks have no weight, and interactions swap state in `0ms` or behind a generic `transition: all 0.3s ease`.**
+**AI-generated frontends work, but they often feel dead: pages look static, clicks have no weight, and interactions swap state in `0ms` or behind a generic `transition: all 0.3s ease`.**
 
-**`game-feel-ui`** is an open-source skill for **Claude Code**, **Cursor**, **Codex**, **Windsurf**, and **Gemini CLI** that spots dull, flat spots in your interface and makes your frontend feel **dynamic, fluid, tactile, and attractive**—using subtle, proven interaction tricks from game development.
+**`game-feel-ui`** is an open-source skill for **Claude Code**, **Cursor**, **Codex**, **Windsurf**, and **Gemini CLI** that finds the dull, flat spots in your interface and fixes them with subtle interaction tricks from game development.
 
-Game studios spend months tuning the first **50ms–120ms** of user input—applying principles coined by Steve Swink (*Game Feel*) and Martin Jonasson & Petri Purho (*Juice it or lose it*) so virtual controls carry real mass, tension, and momentum. This skill brings **39 deterministic mechanics** (*Squash & Stretch, Hitstop, Spring Overshoot*), **invisible UX forgiveness** (*Coyote Time hover grace, Hold-to-Commit*), and **zero-asset Web Audio synthesis** to **11 modern web and mobile stacks** without turning serious software into distracting gamification.
+Game studios spend months tuning the first **50ms–120ms** of user input. They apply principles coined by Steve Swink (*Game Feel*) and Martin Jonasson & Petri Purho (*Juice it or lose it*) so virtual controls feel like they have weight and momentum. This skill brings **39 deterministic mechanics** (*Squash & Stretch, Hitstop, Spring Overshoot*), **invisible UX forgiveness** (*Coyote Time hover grace, Hold-to-Commit*), and **zero-asset Web Audio synthesis** to **11 web and mobile stacks** without turning serious software into distracting gamification.
 
 > [!TIP]
 > **Want to feel the difference before reading?** Open the **[Live Interactive Showcase ↗](https://e-fiuza.github.io/game-feel-ui/)** to test the **0.25x Slow-Motion Comparison**, interact with **12 side-by-side Standard UI vs. Game Feel UI demos**, and hear the **0 KB Web Audio synthesizer** live in your browser.
@@ -90,7 +90,7 @@ Describe the outcome you want in natural language, or trigger a specific determi
 
 ## From Game Engine to the DOM
 
-Every classic game-feel technique maps to a concrete, high-craft UI engineering pattern:
+Every classic game-feel technique maps to a concrete UI engineering pattern:
 
 | Game Dev Mechanic | What It Does in Games | Web & Mobile UI Translation |
 | :--- | :--- | :--- |

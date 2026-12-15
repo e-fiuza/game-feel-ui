@@ -32,11 +32,11 @@
 
 ---
 
-**Frontends gerados por IA até funcionam, mas quase sempre parecem "sem vida" — páginas estáticas, cliques secos em `0ms` ou escondidos atrás de um genérico `transition: all 0.3s ease`.**
+**Frontends gerados por IA até funcionam, mas quase sempre parecem mortos: páginas estáticas, cliques secos em `0ms` ou escondidos atrás de um genérico `transition: all 0.3s ease`.**
 
-A **`game-feel-ui`** é uma skill open-source para **Claude Code**, **Cursor**, **Codex**, **Windsurf** e **Gemini CLI** especializada em detectar pontos "sem graça" da sua interface e deixar seu frontend mais **dinâmico, fluido, tátil e atraente** — usando truques sutis comprovados no desenvolvimento de jogos.
+A **`game-feel-ui`** é uma skill open-source para **Claude Code**, **Cursor**, **Codex**, **Windsurf** e **Gemini CLI** que encontra os pontos "sem graça" da sua interface e os corrige com truques sutis de interação vindos do desenvolvimento de jogos.
 
-Estúdios de jogos passam meses calibrando os primeiros **50ms a 120ms** de cada interação — aplicando princípios cunhados por Steve Swink (*Game Feel*) e Martin Jonasson & Petri Purho (*Juice it or lose it*) para que objetos virtuais transmitam peso, tensão e fluidez real. Esta skill traduz **39 mecânicas determinísticas** (*Squash & Stretch, Hitstop, Spring Overshoot*), **tolerância invisível de UX** (*Coyote Time em menus, Hold-to-Commit*) e **síntese sonora Web Audio API de 0 KB** para **11 stacks de web e mobile** sem transformar softwares sérios em gamificação exagerada.
+Estúdios de jogos passam meses calibrando os primeiros **50ms a 120ms** de cada interação. Eles aplicam princípios cunhados por Steve Swink (*Game Feel*) e Martin Jonasson & Petri Purho (*Juice it or lose it*) para que objetos virtuais pareçam ter peso e tensão. Esta skill traduz **39 mecânicas determinísticas** (*Squash & Stretch, Hitstop, Spring Overshoot*), **tolerância invisível de UX** (*Coyote Time em menus, Hold-to-Commit*) e **síntese sonora Web Audio API de 0 KB** para **11 stacks de web e mobile** sem transformar softwares sérios em gamificação exagerada.
 
 > [!TIP]
 > **Quer sentir a diferença antes de ler?** Abra o **[Showcase Interativo ao Vivo ↗](https://e-fiuza.github.io/game-feel-ui/)** para testar a **Comparação em Câmera Lenta (`0.25x`)**, interagir com **12 demonstrações lado a lado (Standard UI vs. Game Feel UI)** e ouvir o **sintetizador Web Audio de 0 KB** direto no navegador.
