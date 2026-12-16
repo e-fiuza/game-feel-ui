@@ -1,6 +1,6 @@
 # Invisible Game Feel: Coyote Time, Input Buffering & Forgiveness Mechanics
 
-The best Game Feel tricks are the ones the player **never consciously notices**, because their sole purpose is to make the human feel superhumanly accurate and the interface feel telepathically responsive.
+The best Game Feel tricks are the ones the user **never consciously notices**, because their job is to absorb small timing and pointer errors so the interface feels predictable and forgiving.
 
 In game development, if a player presses "Jump" 80ms *after* walking off a ledge (**Coyote Time**) or 80ms *before* landing on the ground (**Input Buffering**), the game still executes the jump. Without these two tricks, platformers feel frustrating and "unresponsive."
 

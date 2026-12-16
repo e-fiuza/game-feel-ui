@@ -1,45 +1,56 @@
 <div align="center">
 
 <a href="https://e-fiuza.github.io/game-feel-ui/">
-  <img src="./docs/assets/hero-banner.svg" alt="game-feel-ui — The physics of the first 120 milliseconds" width="100%" />
+  <img src="./docs/assets/hero-banner.svg" alt="game-feel-ui — 0.25x slow-motion comparison of Standard UI vs Game Feel UI" width="100%" />
 </a>
 
 <br />
 
 <p align="center">
-  <a href="https://e-fiuza.github.io/game-feel-ui/"><strong>▶ Live Interactive Demos</strong></a>
+  <a href="https://e-fiuza.github.io/game-feel-ui/"><strong>Live Sandbox</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://e-fiuza.github.io/game-feel-ui/install.html"><strong>📖 Install &amp; Usage Tutorial</strong></a>
+  <a href="https://e-fiuza.github.io/game-feel-ui/install.html"><strong>Install Guide</strong></a>
   &nbsp;·&nbsp;
-  <a href="#install"><strong>Quick Install</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#three-workflows"><strong>Three Workflows</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#from-game-engine-to-the-dom"><strong>39 Mechanics</strong></a>
+  <a href="#workflows"><strong>Workflows</strong></a>
   &nbsp;·&nbsp;
   <a href="./README.pt-BR.md"><strong>Português (PT-BR)</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://e-fiuza.github.io/game-feel-ui/"><img src="https://img.shields.io/badge/Live_Sandbox-e--fiuza.github.io%2Fgame--feel--ui-ff5722?style=flat-square" alt="Live Interactive Sandbox" /></a>
   <a href="https://github.com/e-fiuza/game-feel-ui/actions/workflows/ci.yml"><img src="https://github.com/e-fiuza/game-feel-ui/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="CI Validation" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/works_with-Claude_Code_%2B_Cursor_%2B_Codex_%2B_Windsurf-18181b?style=flat-square" alt="Works with Claude Code, Cursor, Codex, Windsurf" />
-  <img src="https://img.shields.io/badge/audio_assets-0_KB_(Web_Audio_API)-10b981?style=flat-square" alt="0 KB Audio Assets" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-161614?style=flat-square" alt="MIT License" /></a>
 </p>
 
 </div>
 
 ---
 
-**AI-generated frontends work, but they often feel dead: pages look static, clicks have no weight, and interactions swap state in `0ms` or behind a generic `transition: all 0.3s ease`.**
+When a character casts a spell in a well-made game, the projectile never just pops out of their hand on frame 0. The character leans back slightly (anticipation), fires with a brief recoil, the spell stretches in flight, and flattens on impact. Most players never consciously dissect those 120 milliseconds—they just notice the game feels responsive.
 
-**`game-feel-ui`** is an open-source skill for **Claude Code**, **Cursor**, **Codex**, **Windsurf**, and **Gemini CLI** that finds the dull, flat spots in your interface and fixes them with subtle interaction tricks from game development.
+Most web interfaces—especially vibe-coded ones—do the opposite: a click swaps state in `0ms`, or hides behind a generic `transition: all 0.3s ease`.
 
-Game studios spend months tuning the first **50ms–120ms** of user input. They apply principles coined by Steve Swink (*Game Feel*) and Martin Jonasson & Petri Purho (*Juice it or lose it*) so virtual controls feel like they have weight and momentum. This skill brings **39 deterministic mechanics** (*Squash & Stretch, Hitstop, Spring Overshoot*), **invisible UX forgiveness** (*Coyote Time hover grace, Hold-to-Commit*), and **zero-asset Web Audio synthesis** to **11 web and mobile stacks** without turning serious software into distracting gamification.
+**`game-feel-ui`** is an open-source agent skill (Claude Code, Cursor, Codex, Windsurf, Gemini CLI) that applies interaction techniques from game development to web and mobile UI—without turning serious software into distracting gamification.
 
-> [!TIP]
-> **Want to feel the difference before reading?** Open the **[Live Interactive Showcase ↗](https://e-fiuza.github.io/game-feel-ui/)** to test the **0.25x Slow-Motion Comparison**, interact with **12 side-by-side Standard UI vs. Game Feel UI demos**, and hear the **0 KB Web Audio synthesizer** live in your browser.
+### What changes in practice
+
+```css
+/* Before: flat state swap */
+.btn { transition: all 0.3s ease; }
+
+/* After: 55ms press preload + spring release + compositor-only + reduced-motion */
+.btn {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 120ms ease;
+}
+.btn:active {
+  transform: scale(0.965) translateY(1px);
+  transition-duration: 55ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}
+```
+
+Want to feel the difference at `0.25x` slow motion and normal speed? Open the **[Live Sandbox](https://e-fiuza.github.io/game-feel-ui/)**.
 
 ---
 
@@ -49,12 +60,10 @@ Game studios spend months tuning the first **50ms–120ms** of user input. They 
 npx skills add e-fiuza/game-feel-ui
 ```
 
-> 📖 **Need a step-by-step walkthrough or ready-to-copy prompts?** Read the **[Interactive Installation & Prompting Tutorial ↗](https://e-fiuza.github.io/game-feel-ui/install.html)**.
+Step-by-step instructions and example prompts: **[Install Guide](https://e-fiuza.github.io/game-feel-ui/install.html)**.
 
 <details>
-<summary><strong>Claude Code Plugin Marketplace</strong></summary>
-
-Run inside a Claude Code session:
+<summary>Claude Code Plugin Marketplace</summary>
 
 ```text
 /plugin marketplace add e-fiuza/game-feel-ui
@@ -63,74 +72,72 @@ Run inside a Claude Code session:
 </details>
 
 <details>
-<summary><strong>Manual Clone (Project or Global Scope)</strong></summary>
+<summary>Manual Clone (Project or Global)</summary>
 
 ```bash
-# Project-scoped skill
+# Project-scoped
 git clone https://github.com/e-fiuza/game-feel-ui.git .claude/skills/game-feel-ui
 
-# Global skill across all repositories
+# Global
 git clone https://github.com/e-fiuza/game-feel-ui.git ~/.claude/skills/game-feel-ui
 ```
 </details>
 
 ---
 
-## Three Workflows
+## Workflows
 
-Describe the outcome you want in natural language, or trigger a specific deterministic workflow:
+Describe what you want in natural language, or invoke the CLI directly:
 
-| Mode | You type, for example | You get |
+| Mode | Example prompt | What it runs |
 | :--- | :--- | :--- |
-| **`01 · Component Polish`**<br />*Single interaction or screen* | `"Make our dashboard feel more dynamic and fluid—upgrade our primary buttons, toggles, and dropdowns with game-feel-ui."` | Queries 39 mechanics and 11 stack guides to deliver compositor-safe (`transform`/`opacity`) spring physics, preload compression, 160ms Coyote Time hover forgiveness, and `prefers-reduced-motion` fallbacks. |
-| **`02 · Codebase Audit`**<br />*Static repository scanner* | `"Audit our dashboard components with game-feel-ui and fix the top 3 dead interactions."` | Runs `scripts/search.py --audit`, calculates a **0–100 Juice Score**, pinpoints dead clicks, blocking `window.confirm()` dialogs, and layout-thrashing animations by `file:line`, and patches them. |
-| **`03 · System Blueprint`**<br />*Calibrated design tokens* | `"Generate a B2B SaaS Game Feel blueprint calibrated with juice 5, forgiveness 8, audio 3 and persist it."` | Runs `scripts/search.py --blueprint --persist`, calibrates CSS Custom Properties (`--gf-press-scale`, `--gf-hitstop-ms`, `--gf-coyote-grace-ms`), and writes the contract to `game-feel-system/MASTER.md`. |
+| **Component Polish** | `"Upgrade our primary buttons, toggles, and dropdown menus with game-feel-ui."` | Queries mechanics, component recipes, and stack guides for compositor-safe (`transform`/`opacity`) physics, 150ms hover grace, and `prefers-reduced-motion` fallbacks. |
+| **Codebase Audit** | `"Audit src/ with game-feel-ui and fix the top 3 flat interactions."` | Runs `scripts/search.py --audit <path>`, computes a 0–100 readiness score, and flags flat buttons, blocking `confirm()` calls, zero-grace hover traps, and layout-thrashing transitions by `file:line`. |
+| **System Blueprint** | `"Generate a B2B SaaS blueprint with juice 5, forgiveness 8, audio 0 and persist it."` | Runs `scripts/search.py --blueprint --persist`, calibrates CSS Custom Properties, and writes the contract to `game-feel/<project-slug>/MASTER.md`. |
 
 ---
 
-## From Game Engine to the DOM
+## Game Dev Mechanics → UI Patterns
 
-Every classic game-feel technique maps to a concrete UI engineering pattern:
-
-| Game Dev Mechanic | What It Does in Games | Web & Mobile UI Translation |
+| Mechanic (`Mechanic ID`) | In Games | In Web & Mobile UI |
 | :--- | :--- | :--- |
-| **Anticipation (`M01`)** | Character crouches or charges wand before firing. | **Tactile Preload (`scale(0.94)`)** on `pointerdown` storing elastic potential energy before `pointerup`. |
-| **Hitstop / Freeze Frames (`M04`)** | Screen freezes for 3–5 frames on sword impact to convey weight. | **Pre-Reward Micro-Pause (60–85ms)** at peak compression on primary CTAs before rebounding into success state. |
-| **Squash & Stretch (`M08/M09`)** | Projectile elongates at high speed and flattens on impact. | **Spring Overshoot & Thumb Morph**: switch thumbs elongate `scaleX(1.25)` mid-travel and settle with `cubic-bezier(0.34, 1.56, 0.64, 1)`. |
-| **Coyote Time (`M15–M19`)** | Player can still jump 120ms after leaving a ledge. | **Invisible UX Forgiveness**: 160ms hover grace on menus, expanded invisible hit-slop, and 4s optimistic undo windows. |
-| **Hold-to-Commit (`M21`)** | Charging a heavy attack with rising pitch and tremor. | **Modal-Free Destructive Actions**: holding "Revoke" fills a tension gauge with rising frequency and smooth decay on early release. |
-| **Pitch Escalation (`M20`)** | Collecting coins in sequence raises the musical note each time. | **Combo Checklists & Kanban Drops**: consecutive completions ascend `+2 semitones` (`440 * 2^(n/12)`) via Web Audio API. |
-| **Damped Recoil (`M11`)** | Attacker steps back; target shakes on hit. | **Harmonic Error Shake (`±6px → 0px`)** on invalid inputs paired with a 140Hz→52Hz sub-bass thud. |
+| **Anticipation** (`anticipation-press`) | Character leans back before launching an attack. | 55ms inward compression (`scale(0.965)`) on `pointerdown` before rebounding on `pointerup`. |
+| **Hitstop** (`hitstop-micro-pause`) | 3–5 freeze frames on heavy impact to sell weight. | 65–85ms hold at peak compression on low-frequency hero CTAs before revealing confirmation. |
+| **Squash & Stretch** (`squash-and-stretch-morph`) | Projectile stretches in flight and compresses on impact. | Switch thumb elongates mid-travel and settles with subtle spring overshoot. |
+| **Coyote Time** (`coyote-time-hover-grace`) | Player can still jump ~120ms after walking off a ledge. | 150ms `pointerleave` grace timeout on dropdowns/popovers so diagonal mouse movement does not snap them shut. |
+| **Hold-to-Commit** (`charge-up-anticipation`) | Charging a heavy move with visual tension and cancel-on-release. | 800ms hold gauge for irreversible destructive actions, replacing modal `window.confirm()` dialogs. |
+| **Pitch Escalation** (`pitch-escalation-combo`) | Consecutive pickups step up a musical scale. | Checklist/Kanban streaks ascend by semitones (`f * 2^(n/12)`) using zero-asset Web Audio synthesis. |
+| **Damped Recoil** (`trauma-error-shake`) | Target recoils and settles rapidly on hit. | Damped horizontal shake (`±6px → 0px`) on invalid input paired with a muted low-frequency thud. |
 
 ---
 
-## The 3 Calibration Dials (Frequency vs. Intensity Guardrail)
+## Calibration Dials (Frequency × Intensity Guardrail)
 
-A high-frequency B2B SaaS table must never animate like a slot machine. `game-feel-ui` enforces restraint through three orthogonal dials:
+High-frequency controls (tables, nav links, filters) should stay subliminal (`100–180ms`, zero bounce). Low-frequency milestones (deploy, checkout, workspace delete) can carry more weight. Three orthogonal CLI dials control the balance:
 
-- **`--juice` (`1–10`)**: Visual kinematics (`--gf-press-scale`, `--gf-overshoot-scale`, `--gf-spring-stiffness`, `--gf-hitstop-ms`).
-- **`--forgiveness` (`1–10`)**: Invisible ergonomics (`--gf-coyote-grace-ms`, `--gf-hit-slop-px`, `--gf-undo-window-ms`). Recommended at **`7–9`** for all productivity apps.
-- **`--audio` (`0–10`)**: Procedural Web Audio API synthesizer gain (`--gf-audio-max-gain`) and haptic pulse intensity.
+- **`--juice` (`1–10`)**: Visual kinematics (`--gf-press-scale`, `--gf-release-duration`, `--gf-ease-spring`, `--gf-hitstop-ms`).
+- **`--forgiveness` (`1–10`)**: Invisible ergonomics (`--gf-coyote-grace-ms`, `--gf-hitbox-expand`). Recommended at `6–9` for productivity tools.
+- **`--audio` (`0–10`)**: `0` = muted, `1–3` = mobile haptics only, `4–7` = opt-in subtle ticks (`--gf-audio-max-gain: 0.035`), `8–10` = full procedural Web Audio suite (`0.06`).
 
 ---
 
-## Catalog & Stack Coverage
+## Catalog
 
-| Dataset | Items | Scope |
+| Dataset | Rows | Scope |
 | :--- | :---: | :--- |
-| [`data/mechanics.csv`](./data/mechanics.csv) | **39** | *Anticipation*, *Impact & Hitstop*, *Spring & Morph*, *Coyote Forgiveness*, *Spatial 3D*, *Progression & Audio* |
-| [`data/components.csv`](./data/components.csv) | **23** | Component recipes across **L1 Subtle**, **L2 Balanced**, and **L3 Juicy** intensity tiers |
-| [`data/audio-haptics.csv`](./data/audio-haptics.csv) | **11** | Zero-asset Web Audio API synthesizer recipes + `navigator.vibrate` patterns |
-| [`data/physics-curves.csv`](./data/physics-curves.csv) | **7** | CSS `linear()`, `cubic-bezier`, and spring stiffness/damping/mass presets |
-| [`data/app-profiles.csv`](./data/app-profiles.csv) | **8** | Vertical calibrations (*B2B SaaS, Fintech, EdTech, DevTools, E-Commerce, AI Workspace, Consumer, Creative*) |
-| [`data/anti-patterns.csv`](./data/anti-patterns.csv) | **8** | 60fps compositor guardrails, audio fatigue prevention, and `prefers-reduced-motion` |
+| [`data/mechanics.csv`](./data/mechanics.csv) | **49** | Spatial & Physics, Visual & Surface, Forgiveness & Input, Temporal & Impact, Audio & Haptic |
+| [`data/components.csv`](./data/components.csv) | **23** | Wind-up, Impact, Settle, Forgiveness, Audio/Haptic, and Code Recipe per component |
+| [`data/audio-haptics.csv`](./data/audio-haptics.csv) | **11** | Procedural Web Audio API recipes (0 KB audio assets) + `navigator.vibrate` patterns |
+| [`data/physics-curves.csv`](./data/physics-curves.csv) | **7** | CSS `cubic-bezier()`, `linear()`, Framer Motion springs, and GSAP eases |
+| [`data/app-profiles.csv`](./data/app-profiles.csv) | **8** | SaaS, Fintech, E-Commerce, AI Workspace, EdTech, Analytics, Creative Tool, Marketing |
+| [`data/anti-patterns.csv`](./data/anti-patterns.csv) | **8** | Compositor performance, audio fatigue, input buffering, and `prefers-reduced-motion` |
 | [`data/stacks/*.csv`](./data/stacks/) | **11** | `react`, `nextjs`, `framer-motion`, `html-tailwind`, `css-waapi`, `gsap`, `shadcn`, `vue`, `svelte`, `react-native`, `flutter` |
 
 ---
 
 ## Validation & Tests
 
-Zero external Python dependencies required (Python 3.8+ standard library):
+Zero external dependencies (Python 3.8+ standard library):
 
 ```bash
 python scripts/validate_data.py

@@ -48,4 +48,5 @@ Every interactive element in an application MUST be classified into one of three
 | **8. Timing (Hitstop)** | 4-frame freeze when a heavy attack connects | 80ms freeze at `scale(0.94)` before releasing the "Published!" expansion and particle sparks. |
 | **9. Exaggeration** | Oversized hit sparks and recoil | Brief `scale(1.25)` peak on a Heart/Bookmark icon before settling to `scale(1.0)`. |
 | **10. Solid Drawing (Mass & Depth)** | Consistent 3D volume and lighting | Elevated diffused shadow + `scale(1.04)` on dragged cards; top-edge `1px` specular inset highlight (` inset 0 1px 0 rgba(255,255,255,0.15)`) on buttons. |
-| **11. Appeal** | Tactile, memorable character feel | Zero-jitter `tabular-nums` counters, responsive `<kbd>` keycaps that depress when typed, and warm procedural clicks. |
+| **11. Appeal** | Tactile, memorable character feel | Zero-jitter `tabular-nums` counters, responsive `<kbd>` keycaps that depress when typed, and subtle procedural clicks. |
+| **12. Straight Ahead & Pose to Pose** | Keyframed extremes for structured moves vs. frame-by-frame physics for fluid motion | **Pose-to-Pose** for discrete state transitions (Idle → Pressed → Confirmed via CSS/FLIP); **Straight Ahead** for continuous pointer-driven drag, tilt, and rubber-banding. |

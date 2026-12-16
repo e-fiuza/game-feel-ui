@@ -1,7 +1,7 @@
 {
   "name": "game-feel-ui",
-  "version": "1.0.0",
-  "description": "Make frontends feel dynamic, fluid, tactile, and alive using subtle Game Feel physics, micro-interactions, and UX forgiveness (Coyote Time, Input Buffering). Spots dull UI interactions and upgrades them across 11 frontend stacks with a static codebase auditor (--audit), blueprint token generator (--blueprint), 39 mechanics, 23 component recipes, and 11 zero-asset Web Audio synths.",
+  "version": "1.1.0",
+  "description": "Upgrade flat web and mobile frontends with subtle Game Feel physics, micro-interactions, and UX forgiveness (Coyote Time, Input Buffering, Hold-to-Commit). Includes a static codebase auditor (--audit), calibrated token generator (--blueprint), 49 mechanics, 23 component recipes, 11 Web Audio synths, and 11 stack guides.",
   "author": {
     "name": "Eduardo Fiuza",
     "url": "https://github.com/e-fiuza"

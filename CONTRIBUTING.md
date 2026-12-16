@@ -1,29 +1,30 @@
 # Contributing to `game-feel-ui`
 
-Contributions of new Game Feel mechanics, UI component recipes, Web Audio synthesizer patterns, and framework stack implementations are welcome.
+Contributions of Game Feel mechanics, component recipes, Web Audio synthesizer patterns, and framework stack implementations are welcome.
 
 ## Project Structure
 
-- `SKILL.md` — Main agent entrypoint and orchestration rules.
-- `data/mechanics.csv` — Core Game Dev mechanics translated to UI physics (`M01`–`M39+`).
-- `data/components.csv` — Component-level recipes across L1 (Subtle), L2 (Balanced), and L3 (Juicy) tiers.
-- `data/audio-haptics.csv` — Zero-asset Web Audio API synthesizer recipes and vibration patterns.
-- `data/physics-curves.csv` — Spring and easing presets.
-- `data/app-profiles.csv` — Default `--juice`, `--forgiveness`, and `--audio` dials per vertical.
-- `data/anti-patterns.csv` — UX and 60fps performance guardrails.
-- `data/stacks/*.csv` — Framework-specific code implementations.
-- `scripts/` — Zero-dependency Python 3 BM25 search engine, static codebase auditor, and blueprint generator.
+- `SKILL.md` — Agent entrypoint and workflow rules.
+- `data/mechanics.csv` — Core game-dev mechanics translated to UI physics (slug IDs like `anticipation-press`, `hitstop-micro-pause`).
+- `data/components.csv` — Component-level choreography (Anticipation, Impact, Settle, Forgiveness, Audio/Haptic, Code Recipe).
+- `data/audio-haptics.csv` — Procedural Web Audio API recipes and vibration patterns.
+- `data/physics-curves.csv` — CSS, Framer Motion, and GSAP curve presets.
+- `data/app-profiles.csv` — Default calibration profiles by product archetype.
+- `data/anti-patterns.csv` — UX and 60fps compositor guardrails.
+- `data/stacks/*.csv` — Framework-specific implementation guidelines.
+- `scripts/` — Zero-dependency Python 3 BM25 search engine, static codebase auditor, blueprint generator, and validator.
+- `docs/` — Modular HTML/CSS/JS live sandbox and install guide (no build step).
 
 ## Validation Workflow
 
-Before submitting a Pull Request, run the schema validator and unit test suite (requires only Python 3.8+ standard library):
+Before opening a Pull Request, run the validator and test suite (Python 3.8+ standard library only):
 
 ```bash
-# 1. Validate CSV headers, cross-references, and catalog-summary.json
+# 1. Validate CSV schemas, cross-references, reasoning_contract.py, catalog-summary.json, and doc counts
 python scripts/validate_data.py
 
-# 2. Run the unit test suite
+# 2. Run unit and regression tests
 python scripts/tests/test_game_feel.py
 ```
 
-If you add rows to any CSV file, update the corresponding count in `data/catalog-summary.json`.
+When adding or removing rows in any CSV file, update the counts in `data/catalog-summary.json`, `SKILL.md`, `.claude-plugin/plugin.json`, and `README*.md` — `validate_data.py` will catch mismatches automatically.

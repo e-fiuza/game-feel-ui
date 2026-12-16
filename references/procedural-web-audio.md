@@ -39,8 +39,20 @@ class GameFeelSensoryEngine {
     this.enabled = enabled;
   }
 
+  public dispose() {
+    if (this.ctx) {
+      this.ctx.close().catch(() => {});
+      this.ctx = null;
+    }
+  }
+
+  private isReducedMotion(): boolean {
+    return typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+  }
+
   public haptic(pattern: number | number[] = 5) {
-    if (!this.enabled || typeof navigator === 'undefined') return;
+    if (!this.enabled || this.isReducedMotion() || typeof navigator === 'undefined') return;
     navigator.vibrate?.(pattern);
   }
 
