@@ -1,879 +1,236 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installation & Usage Tutorial — game-feel-ui</title>
-  <meta name="description" content="Step-by-step tutorial on how to install and use game-feel-ui in Claude Code, Cursor, Codex, Windsurf, and Gemini CLI." />
-
+  <title>Install &amp; Prompting Guide — game-feel-ui</title>
+  <meta name="description" content="Install game-feel-ui in Claude Code, Cursor, Codex, Windsurf, or Gemini CLI and run audits or calibrated blueprints." />
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('gf:theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
+        var t = localStorage.getItem('gf:theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    :root,
-    [data-theme="dark"] {
-      --bg: #0e0e11;
-      --bg-dots: rgba(244, 242, 237, 0.07);
-      --surface: #15151a;
-      --surface-2: #1c1c23;
-      --surface-3: #24242d;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f4f2ed;
-      --text-secondary: #a6a29b;
-      --text-muted: #6e6b65;
-      --vermilion: #ff5722;
-      --vermilion-soft: rgba(255, 87, 34, 0.14);
-      --indigo: #6366f1;
-      --indigo-soft: rgba(99, 102, 241, 0.15);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.15);
-      --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      --header-bg: rgba(21, 21, 26, 0.84);
-    }
-
-    [data-theme="light"] {
-      --bg: #f6f4ef;
-      --bg-dots: rgba(20, 20, 19, 0.08);
-      --surface: #ffffff;
-      --surface-2: #efece6;
-      --surface-3: #e4e0d8;
-      --border: rgba(20, 20, 19, 0.09);
-      --border-strong: rgba(20, 20, 19, 0.16);
-      --text: #141413;
-      --text-secondary: #57544e;
-      --text-muted: #87837b;
-      --vermilion: #e64a19;
-      --vermilion-soft: rgba(230, 74, 25, 0.1);
-      --indigo: #4f46e5;
-      --indigo-soft: rgba(79, 70, 229, 0.1);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.1);
-      --emerald: #059669;
-      --emerald-soft: rgba(5, 150, 105, 0.1);
-      --shadow-card: 0 16px 36px -14px rgba(20, 20, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      --header-bg: rgba(246, 244, 239, 0.86);
-    }
-
-    :root {
-      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --spring-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--bg-dots) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 220ms ease, color 220ms ease;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* Header */
-    .topbar-wrap {
-      position: sticky;
-      top: 14px;
-      z-index: 100;
-      padding: 0 20px;
-    }
-
-    .topbar {
-      max-width: 1040px;
-      margin: 0 auto;
-      height: 54px;
-      background: var(--header-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .brand-seal {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--vermilion);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 32px;
-      padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 140ms var(--spring-snappy);
-    }
-
-    .pill-btn:hover {
-      border-color: var(--vermilion);
-      color: var(--text);
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      padding: 2px;
-      height: 32px;
-      align-items: center;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--vermilion);
-      color: #fff;
-    }
-
-    /* Page Hero */
-    .tutorial-hero {
-      padding: 56px 0 36px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--vermilion);
-      padding: 8px 16px;
-      border-radius: 10px;
-      text-decoration: none;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-card);
-      transition: transform 150ms var(--spring-overshoot), background-color 150ms ease;
-    }
-
-    .back-link:hover {
-      background: var(--vermilion);
-      color: #ffffff;
-      transform: translateX(-3px);
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      margin-bottom: 14px;
-    }
-
-    h1 em {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-style: italic;
-      color: var(--vermilion);
-    }
-
-    .hero-sub {
-      font-size: 16px;
-      color: var(--text-secondary);
-      max-width: 680px;
-    }
-
-    /* Step Blocks */
-    .step-section {
-      margin-bottom: 48px;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--vermilion-soft);
-      border: 1px solid var(--vermilion);
-      color: var(--vermilion);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-title {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .step-desc {
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-      max-width: 740px;
-    }
-
-    /* Method Cards Grid */
-    .methods-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    @media (max-width: 860px) {
-      .methods-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .method-card {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .method-card.recommended {
-      border-color: var(--vermilion);
-    }
-
-    .method-badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: var(--surface-2);
-      color: var(--text-secondary);
-    }
-
-    .method-card.recommended .method-badge {
-      background: var(--vermilion-soft);
-      color: var(--vermilion);
-    }
-
-    .method-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .method-text {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      flex-grow: 1;
-    }
-
-    .code-box {
-      background: #0b0b0e;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: #f4f2ed;
-      position: relative;
-      overflow-x: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .copy-mini-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #d5d2cd;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 140ms var(--spring-overshoot), background-color 140ms ease;
-    }
-
-    .copy-mini-btn:hover {
-      background: var(--vermilion);
-      color: #fff;
-      border-color: var(--vermilion);
-    }
-
-    .copy-mini-btn:active {
-      transform: scale(0.92);
-    }
-
-    /* Prompts Grid */
-    .prompts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    @media (max-width: 780px) {
-      .prompts-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .prompt-card {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .prompt-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--vermilion);
-    }
-
-    .prompt-title {
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      font-weight: 700;
-    }
-
-    .prompt-quote {
-      background: #0b0b0e;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 13px 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: #f4f2ed;
-      line-height: 1.55;
-    }
-
-    .prompt-outcome {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* FAQ List */
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 780px) {
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .faq-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .faq-q {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .faq-a {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0 56px;
-      margin-top: 40px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--text-secondary);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--vermilion);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
-
-  <div class="topbar-wrap">
-    <header class="topbar">
-      <a href="index.html" class="brand">
-        <span class="brand-seal">GF</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>game-feel-ui</span>
       </a>
-      <div class="topbar-controls">
-        <a href="index.html" class="pill-btn" style="border-color:var(--vermilion);color:var(--text);font-weight:700;" data-i18n="backNav">← Back to Homepage</a>
-        <button id="themeToggle" class="pill-btn" type="button">
-          <span>◐</span>
-          <span id="themeLabel">Paper</span>
-        </button>
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="pt">PT</button>
-        </div>
-        <a href="https://github.com/e-fiuza/game-feel-ui" target="_blank" rel="noopener" class="pill-btn">★ GitHub ↗</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html" data-i18n="navSandbox">Sandbox</a>
+        <a href="./install.html" class="active" data-i18n="navInstall">Install Guide</a>
+        <a href="https://github.com/e-fiuza/game-feel-ui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="langToggle" class="ctrl-btn" type="button">PT-BR</button>
+        <button id="themeToggle" class="ctrl-btn" type="button" aria-pressed="false">Dark</button>
       </div>
-    </header>
-  </div>
+    </div>
+  </header>
 
-  <main class="container">
-    <section class="tutorial-hero">
-      <a href="index.html" class="back-link" data-i18n="backLink">← Back to Homepage (Interactive Demos)</a>
-      <h1 data-i18n="pageTitle">Install &amp; Use <em>game-feel-ui</em> in 60 Seconds</h1>
-      <p class="hero-sub" data-i18n="pageSub">
-        Follow this step-by-step guide to connect the 39 Game Feel mechanics, Coyote Time UX patterns, and 0 KB Web Audio engine to your AI coding assistant.
-      </p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="eyebrow">Setup &amp; Reference</p>
+        <h1 data-i18n="title">Install and use game-feel-ui</h1>
+        <p class="hero-lead" data-i18n="lead">
+          Works with Claude Code, Cursor, Codex, Windsurf, and Gemini CLI. Python 3.8+ standard library only—no external packages to install.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-secondary" href="./index.html" data-i18n="backHome">← Back to Live Sandbox</a>
+        </div>
+      </div>
     </section>
 
-    <!-- STEP 1: INSTALLATION -->
-    <section class="step-section">
-      <div class="step-header">
-        <span class="step-num">01</span>
-        <h2 class="step-title" data-i18n="step1Title">Choose Your Installation Method</h2>
-      </div>
-      <p class="step-desc" data-i18n="step1Desc">
-        You only need one of the three methods below depending on which AI coding tool you use.
-      </p>
-
-      <div class="methods-grid">
-        <!-- Method A -->
-        <div class="method-card recommended">
-          <span class="method-badge" data-i18n="m1Badge">RECOMMENDED · ALL AGENTS</span>
-          <h3 class="method-title" data-i18n="m1Title">Universal Skills CLI (npx)</h3>
-          <p class="method-text" data-i18n="m1Text">
-            Works automatically with <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Windsurf</strong>, <strong>Codex</strong>, and <strong>Gemini CLI</strong>. Run inside your project root:
-          </p>
-          <div class="code-box">
-            <code>npx skills add e-fiuza/game-feel-ui</code>
-            <button type="button" class="copy-mini-btn" data-copy="npx skills add e-fiuza/game-feel-ui">Copy</button>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="step1Title">1. Installation</h2>
+            <p data-i18n="step1Sub">Pick the method that matches your coding agent.</p>
           </div>
         </div>
 
-        <!-- Method B -->
-        <div class="method-card">
-          <span class="method-badge" data-i18n="m2Badge">CLAUDE CODE MARKETPLACE</span>
-          <h3 class="method-title" data-i18n="m2Title">Claude Code Plugin</h3>
-          <p class="method-text" data-i18n="m2Text">
-            If you use Claude Code's native plugin manager, run these two slash commands directly inside your Claude session:
-          </p>
-          <div class="code-box">
-            <code>/plugin marketplace add e-fiuza/game-feel-ui</code>
-            <button type="button" class="copy-mini-btn" data-copy="/plugin marketplace add e-fiuza/game-feel-ui">Copy</button>
+        <div class="workflow-grid">
+          <div class="info-card">
+            <h3>Universal CLI (Recommended)</h3>
+            <p>Installs the skill automatically into supported agent directories.</p>
+            <div class="code-block">
+              <button class="copy-mini" type="button" data-copy="npx skills add e-fiuza/game-feel-ui">Copy</button>
+              <pre>npx skills add e-fiuza/game-feel-ui</pre>
+            </div>
           </div>
-          <div class="code-box">
-            <code>/plugin install game-feel-ui</code>
-            <button type="button" class="copy-mini-btn" data-copy="/plugin install game-feel-ui">Copy</button>
-          </div>
-        </div>
 
-        <!-- Method C -->
-        <div class="method-card">
-          <span class="method-badge" data-i18n="m3Badge">MANUAL GIT CLONE</span>
-          <h3 class="method-title" data-i18n="m3Title">Global ~/.claude Folder</h3>
-          <p class="method-text" data-i18n="m3Text">
-            Clone directly into your global skills directory so every repository on your machine has access to <code>game-feel-ui</code>:
-          </p>
-          <div class="code-box">
-            <code>git clone https://github.com/e-fiuza/game-feel-ui.git ~/.claude/skills/game-feel-ui</code>
-            <button type="button" class="copy-mini-btn" data-copy="git clone https://github.com/e-fiuza/game-feel-ui.git ~/.claude/skills/game-feel-ui">Copy</button>
+          <div class="info-card">
+            <h3>Claude Code Plugin Marketplace</h3>
+            <p>Run inside an active Claude Code session.</p>
+            <div class="code-block">
+              <button class="copy-mini" type="button" data-copy="/plugin marketplace add e-fiuza/game-feel-ui&#10;/plugin install game-feel-ui">Copy</button>
+              <pre>/plugin marketplace add e-fiuza/game-feel-ui
+/plugin install game-feel-ui</pre>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>Manual Git Clone</h3>
+            <p>Clone into project scope or global scope.</p>
+            <div class="code-block">
+              <button class="copy-mini" type="button" data-copy="git clone https://github.com/e-fiuza/game-feel-ui.git .claude/skills/game-feel-ui">Copy</button>
+              <pre>git clone https://github.com/e-fiuza/game-feel-ui.git \
+  .claude/skills/game-feel-ui</pre>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STEP 2: HOW TO PROMPT YOUR AGENT -->
-    <section class="step-section">
-      <div class="step-header">
-        <span class="step-num">02</span>
-        <h2 class="step-title" data-i18n="step2Title">How to Ask Your Agent to Upgrade Your Frontend</h2>
-      </div>
-      <p class="step-desc" data-i18n="step2Desc">
-        You don't need to memorize game-dev terminology—your agent automatically activates <code>game-feel-ui</code> whenever you ask to make a page feel more <strong>dynamic, fluid, attractive, or engaging</strong>. Copy any prompt below to test it right away:
-      </p>
-
-      <div class="prompts-grid">
-        <!-- Prompt 1: Audit -->
-        <div class="prompt-card">
-          <span class="prompt-tag" data-i18n="p1Tag">WORKFLOW A · AUDIT &amp; UPGRADE EXISTING UI</span>
-          <h3 class="prompt-title" data-i18n="p1Title">Spot &amp; Fix Flat, Lifeless Interactions</h3>
-          <div class="prompt-quote" id="p1Text">"This dashboard feels too static. Use game-feel-ui to audit our src/ directory, spot flat interactions, and implement the top 3 upgrades to make it feel dynamic and fluid."</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <span class="prompt-outcome" data-i18n="p1Out">Scans files, ranks dead clicks, and patches components.</span>
-            <button type="button" class="copy-mini-btn" data-copy="This dashboard feels too static. Use game-feel-ui to audit our src/ directory, spot flat interactions, and implement the top 3 upgrades to make it feel dynamic and fluid.">Copy Prompt</button>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="step2Title">2. Ready-to-Use Prompts</h2>
+            <p data-i18n="step2Sub">Copy one of these prompts into your agent once installed.</p>
           </div>
         </div>
 
-        <!-- Prompt 2: Component Polish -->
-        <div class="prompt-card">
-          <span class="prompt-tag" data-i18n="p2Tag">WORKFLOW B · UPGRADE SPECIFIC COMPONENT</span>
-          <h3 class="prompt-title" data-i18n="p2Title">Add Squash &amp; Stretch + Hitstop</h3>
-          <div class="prompt-quote">"Upgrade our ToggleSwitch and primary CTA buttons using game-feel-ui with preload squash, mid-air stretch, 70ms Hitstop, and subtle 0KB Web Audio ticks."</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <span class="prompt-outcome" data-i18n="p2Out">Generates 60fps CSS/Framer Motion + Web Audio synth.</span>
-            <button type="button" class="copy-mini-btn" data-copy="Upgrade our ToggleSwitch and primary CTA buttons using game-feel-ui with preload squash, mid-air stretch, 70ms Hitstop, and subtle 0KB Web Audio ticks.">Copy Prompt</button>
+        <div class="workflow-grid">
+          <div class="info-card">
+            <h3>Audit an existing app</h3>
+            <div class="code-block">
+              <button class="copy-mini" type="button" data-copy="Audit src/ with game-feel-ui, show the top anti-patterns by file:line, and fix the 3 flattest interactions.">Copy</button>
+              <pre>Audit src/ with game-feel-ui, show the
+top anti-patterns by file:line, and fix
+the 3 flattest interactions.</pre>
+            </div>
           </div>
-        </div>
 
-        <!-- Prompt 3: Coyote Time & Modals -->
-        <div class="prompt-card">
-          <span class="prompt-tag" data-i18n="p3Tag">WORKFLOW C · UX FORGIVENESS (COYOTE TIME)</span>
-          <h3 class="prompt-title" data-i18n="p3Title">Replace Blocking Modals &amp; Fix Hover Menus</h3>
-          <div class="prompt-quote">"Use game-feel-ui to replace our window.confirm delete dialog with a Hold-to-Commit gauge (or 4s Optimistic Undo) and add a 160ms Coyote Time grace buffer to our dropdown menus."</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <span class="prompt-outcome" data-i18n="p3Out">Eliminates accidental menu closes and annoying popups.</span>
-            <button type="button" class="copy-mini-btn" data-copy="Use game-feel-ui to replace our window.confirm delete dialog with a Hold-to-Commit gauge (or 4s Optimistic Undo) and add a 160ms Coyote Time grace buffer to our dropdown menus.">Copy Prompt</button>
+          <div class="info-card">
+            <h3>Upgrade specific controls</h3>
+            <div class="code-block">
+              <button class="copy-mini" type="button" data-copy="Use game-feel-ui to add anticipation-press to our primary buttons, coyote-time-hover-grace to dropdown menus, and charge-up-anticipation to the delete workspace button.">Copy</button>
+              <pre>Use game-feel-ui to add anticipation-press
+to our primary buttons, coyote-time-hover-grace
+to dropdown menus, and charge-up-anticipation
+to the delete workspace button.</pre>
+            </div>
           </div>
-        </div>
 
-        <!-- Prompt 4: System Blueprint -->
-        <div class="prompt-card">
-          <span class="prompt-tag" data-i18n="p4Tag">WORKFLOW D · TEAM DESIGN CONTRACT</span>
-          <h3 class="prompt-title" data-i18n="p4Title">Generate a Calibrated Design System</h3>
-          <div class="prompt-quote">"Generate a game-feel-ui blueprint for our B2B SaaS app (Juice: 5, Forgiveness: 8, Audio: 3) and persist the CSS tokens to game-feel-system/MASTER.md."</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <span class="prompt-outcome" data-i18n="p4Out">Saves reusable CSS variables &amp; guardrails for your team.</span>
-            <button type="button" class="copy-mini-btn" data-copy="Generate a game-feel-ui blueprint for our B2B SaaS app (Juice: 5, Forgiveness: 8, Audio: 3) and persist the CSS tokens to game-feel-system/MASTER.md.">Copy Prompt</button>
+          <div class="info-card">
+            <h3>Generate &amp; persist tokens</h3>
+            <div class="code-block">
+              <button class="copy-mini" type="button" data-copy="Generate a B2B SaaS Game Feel blueprint with juice 5, forgiveness 8, audio 0 and persist it to game-feel/<slug>/MASTER.md.">Copy</button>
+              <pre>Generate a B2B SaaS Game Feel blueprint
+with juice 5, forgiveness 8, audio 0 and
+persist it to game-feel/&lt;slug&gt;/MASTER.md.</pre>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STEP 3: OPTIONAL DETERMINISTIC CLI -->
-    <section class="step-section">
-      <div class="step-header">
-        <span class="step-num">03</span>
-        <h2 class="step-title" data-i18n="step3Title">Optional: Run the Deterministic CLI Directly</h2>
-      </div>
-      <p class="step-desc" data-i18n="step3Desc">
-        Under the hood, <code>game-feel-ui</code> includes a zero-dependency Python 3 reasoning engine that your agent calls automatically—or you can run yourself in any terminal:
-      </p>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="step3Title">3. CLI Commands &amp; Calibration Dials</h2>
+            <p data-i18n="step3Sub">All scripts run on Python 3.8+ standard library with zero external dependencies.</p>
+          </div>
+        </div>
 
-      <div class="method-card" style="gap:10px;">
-        <div class="code-box">
-          <code>python scripts/search.py --audit ./src</code>
-          <button type="button" class="copy-mini-btn" data-copy="python scripts/search.py --audit ./src">Copy</button>
-        </div>
-        <div class="code-box">
-          <code>python scripts/search.py "destructive delete button" --contract --stack react</code>
-          <button type="button" class="copy-mini-btn" data-copy='python scripts/search.py "destructive delete button" --contract --stack react'>Copy</button>
-        </div>
-        <div class="code-box">
-          <code>python scripts/search.py "fintech dashboard" --blueprint --juice 5 --forgiveness 8 --persist</code>
-          <button type="button" class="copy-mini-btn" data-copy='python scripts/search.py "fintech dashboard" --blueprint --juice 5 --forgiveness 8 --persist'>Copy</button>
-        </div>
-      </div>
-    </section>
+        <div class="code-block" style="margin-bottom:18px;">
+          <button class="copy-mini" type="button" data-copy="python scripts/search.py --audit ./src&#10;python scripts/search.py &quot;saas kanban&quot; --blueprint --juice 5 --forgiveness 8 --audio 0 --persist -p &quot;TaskFlow&quot;&#10;python scripts/search.py &quot;hitstop&quot; --domain mechanics&#10;python scripts/search.py &quot;whileTap&quot; --stack framer-motion">Copy</button>
+          <pre># 1. Audit a frontend directory
+python scripts/search.py --audit ./src
 
-    <!-- STEP 4: FAQ -->
-    <section class="step-section">
-      <div class="step-header">
-        <span class="step-num">04</span>
-        <h2 class="step-title" data-i18n="step4Title">Frequently Asked Questions</h2>
-      </div>
+# 2. Generate and persist a blueprint (writes game-feel/taskflow/MASTER.md)
+python scripts/search.py "saas kanban" --blueprint --juice 5 --forgiveness 8 --audio 0 --persist -p "TaskFlow"
 
-      <div class="faq-grid">
-        <div class="faq-card">
-          <h3 class="faq-q" data-i18n="q1">Does this add MP3/WAV files or heavy npm packages?</h3>
-          <p class="faq-a" data-i18n="a1">No. Every sound effect is synthesized in real time via the browser's native Web Audio API (0 KB of external audio assets), and animations prioritize compositor-safe CSS <code>transform</code> and <code>opacity</code>.</p>
+# 3. Search specific mechanics or stack guidelines
+python scripts/search.py "hitstop" --domain mechanics
+python scripts/search.py "whileTap" --stack framer-motion</pre>
         </div>
-        <div class="faq-card">
-          <h3 class="faq-q" data-i18n="q2">Is it safe for enterprise/B2B SaaS apps?</h3>
-          <p class="faq-a" data-i18n="a2">Yes. The skill calibrates intensity by product archetype—subtle <code>scale(0.97)</code> + 160ms Coyote Time for B2B SaaS, and more expressive spring overshoot for consumer or gaming apps.</p>
-        </div>
-        <div class="faq-card">
-          <h3 class="faq-q" data-i18n="q3">What about users with motion sensitivity?</h3>
-          <p class="faq-a" data-i18n="a3">Every code pattern generated by <code>game-feel-ui</code> enforces <code>@media (prefers-reduced-motion: reduce)</code>, collapsing spatial motion to clean opacity fades while preserving UX forgiveness.</p>
-        </div>
-        <div class="faq-card">
-          <h3 class="faq-q" data-i18n="q4">Which frontend stacks are supported?</h3>
-          <p class="faq-a" data-i18n="a4">All 11 major stacks: React, Next.js, Framer Motion, Tailwind CSS, Vanilla CSS/JS, Vue 3, Svelte, Angular, SwiftUI, React Native, and Flutter.</p>
-        </div>
+
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Dial</th>
+              <th>Range</th>
+              <th>CSS Tokens Controlled</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--juice</code></td>
+              <td><code>1–10</code></td>
+              <td><code>--gf-press-scale</code>, <code>--gf-release-duration</code>, <code>--gf-ease-spring</code>, <code>--gf-hitstop-ms</code></td>
+            </tr>
+            <tr>
+              <td><code>--forgiveness</code></td>
+              <td><code>1–10</code></td>
+              <td><code>--gf-coyote-grace-ms</code>, <code>--gf-hitbox-expand</code></td>
+            </tr>
+            <tr>
+              <td><code>--audio</code></td>
+              <td><code>0–10</code></td>
+              <td><code>--gf-audio-max-gain</code> (<code>0</code> = muted, <code>1–3</code> = haptics only, <code>4–7</code> = subtle ticks, <code>8–10</code> = full suite)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
 
-  <footer class="container">
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <span>game-feel-ui · MIT License · Built by Eduardo Fiuza</span>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MIT License · Eduardo Fiuza</span>
       <span>
-        <a href="index.html" style="color:var(--vermilion);font-weight:700;" data-i18n="footerHome">← Back to Homepage</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/e-fiuza/game-feel-ui" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="./index.html">Live Sandbox</a> ·
+        <a href="https://github.com/e-fiuza/game-feel-ui" target="_blank" rel="noopener">Repository</a>
       </span>
     </div>
   </footer>
 
-  <script>
-    // Theme Switcher
-    const themeToggle = document.getElementById('themeToggle');
-    const themeLabel = document.getElementById('themeLabel');
-    function updateThemeUI() {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      themeLabel.textContent = current === 'dark' ? 'Paper' : 'Dark';
-    }
-    updateThemeUI();
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('gf:theme', next); } catch (e) {}
-      updateThemeUI();
-      playTriad(true);
-    });
-
-    // Procedural Web Audio feedback on copy
-    let audioCtx = null;
-    function playTriad(shortOnly = false) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const notes = shortOnly ? [780] : [523.25, 659.25, 783.99];
-      notes.forEach((f, idx) => {
-        const now = audioCtx.currentTime + idx * 0.03;
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, now);
-        g.gain.setValueAtTime(0.035, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
-        osc.connect(g).connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.12);
-      });
-    }
-
-    document.querySelectorAll('.copy-mini-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const text = btn.getAttribute('data-copy');
-        navigator.clipboard.writeText(text);
-        playTriad();
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.style.background = '#10b981';
-        btn.style.borderColor = '#10b981';
-        btn.style.color = '#0b0b0e';
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.style.background = '';
-          btn.style.borderColor = '';
-          btn.style.color = '';
-        }, 1400);
-      });
-    });
-
-    // Bilingual Switcher (EN / PT)
-    const i18n = {
-      en: {
-        backNav: '← Back to Homepage',
-        backLink: '← Back to Homepage (Interactive Demos)',
-        footerHome: '← Back to Homepage',
-        pageTitle: 'Install &amp; Use <em>game-feel-ui</em> in 60 Seconds',
-        pageSub: 'Follow this step-by-step guide to connect the 39 Game Feel mechanics, Coyote Time UX patterns, and 0 KB Web Audio engine to your AI coding assistant.',
-        step1Title: 'Choose Your Installation Method',
-        step1Desc: 'You only need one of the three methods below depending on which AI coding tool you use.',
-        m1Badge: 'RECOMMENDED · ALL AGENTS',
-        m1Title: 'Universal Skills CLI (npx)',
-        m1Text: 'Works automatically with <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Windsurf</strong>, <strong>Codex</strong>, and <strong>Gemini CLI</strong>. Run inside your project root:',
-        m2Badge: 'CLAUDE CODE MARKETPLACE',
-        m2Title: 'Claude Code Plugin',
-        m2Text: 'If you use Claude Code\'s native plugin manager, run these two slash commands directly inside your Claude session:',
-        m3Badge: 'MANUAL GIT CLONE',
-        m3Title: 'Global ~/.claude Folder',
-        m3Text: 'Clone directly into your global skills directory so every repository on your machine has access to <code>game-feel-ui</code>:',
-        step2Title: 'How to Ask Your Agent to Upgrade Your Frontend',
-        step2Desc: 'You don\'t need to memorize game-dev terminology—your agent automatically activates <code>game-feel-ui</code> whenever you ask to make a page feel more <strong>dynamic, fluid, attractive, or engaging</strong>. Copy any prompt below to test it right away:',
-        p1Tag: 'WORKFLOW A · AUDIT &amp; UPGRADE EXISTING UI',
-        p1Title: 'Spot &amp; Fix Flat, Lifeless Interactions',
-        p1Out: 'Scans files, ranks dead clicks, and patches components.',
-        p2Tag: 'WORKFLOW B · UPGRADE SPECIFIC COMPONENT',
-        p2Title: 'Add Squash &amp; Stretch + Hitstop',
-        p2Out: 'Generates 60fps CSS/Framer Motion + Web Audio synth.',
-        p3Tag: 'WORKFLOW C · UX FORGIVENESS (COYOTE TIME)',
-        p3Title: 'Replace Blocking Modals &amp; Fix Hover Menus',
-        p3Out: 'Eliminates accidental menu closes and annoying popups.',
-        p4Tag: 'WORKFLOW D · TEAM DESIGN CONTRACT',
-        p4Title: 'Generate a Calibrated Design System',
-        p4Out: 'Saves reusable CSS variables &amp; guardrails for your team.',
-        step3Title: 'Optional: Run the Deterministic CLI Directly',
-        step3Desc: 'Under the hood, <code>game-feel-ui</code> includes a zero-dependency Python 3 reasoning engine that your agent calls automatically—or you can run yourself in any terminal:',
-        step4Title: 'Frequently Asked Questions',
-        q1: 'Does this add MP3/WAV files or heavy npm packages?',
-        a1: 'No. Every sound effect is synthesized in real time via the browser\'s native Web Audio API (0 KB of external audio assets), and animations prioritize compositor-safe CSS <code>transform</code> and <code>opacity</code>.',
-        q2: 'Is it safe for enterprise/B2B SaaS apps?',
-        a2: 'Yes. The skill calibrates intensity by product archetype—subtle <code>scale(0.97)</code> + 160ms Coyote Time for B2B SaaS, and more expressive spring overshoot for consumer or gaming apps.',
-        q3: 'What about users with motion sensitivity?',
-        a3: 'Every code pattern generated by <code>game-feel-ui</code> enforces <code>@media (prefers-reduced-motion: reduce)</code>, collapsing spatial motion to clean opacity fades while preserving UX forgiveness.',
-        q4: 'Which frontend stacks are supported?',
-        a4: 'All 11 major stacks: React, Next.js, Framer Motion, Tailwind CSS, Vanilla CSS/JS, Vue 3, Svelte, Angular, SwiftUI, React Native, and Flutter.'
-      },
-      pt: {
-        backNav: '← Voltar para a Homepage',
-        backLink: '← Voltar para a Página Inicial (Homepage)',
-        footerHome: '← Voltar para a Página Inicial',
-        pageTitle: 'Instale e Use a <em>game-feel-ui</em> em 60 Segundos',
-        pageSub: 'Siga este passo a passo para conectar as 39 mecânicas de Game Feel, padrões de Coyote Time e síntese de áudio 0 KB ao seu assistente de código.',
-        step1Title: 'Escolha o Método de Instalação',
-        step1Desc: 'Você só precisa escolher um dos três métodos abaixo, dependendo de qual ferramenta de IA você utiliza.',
-        m1Badge: 'RECOMENDADO · TODOS OS AGENTES',
-        m1Title: 'CLI Universal de Skills (npx)',
-        m1Text: 'Funciona automaticamente com <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Windsurf</strong>, <strong>Codex</strong> e <strong>Gemini CLI</strong>. Rode na pasta do seu projeto:',
-        m2Badge: 'MARKETPLACE DO CLAUDE CODE',
-        m2Title: 'Plugin Nativo do Claude Code',
-        m2Text: 'Se você usa o gerenciador de plugins do Claude Code, basta rodar estes dois comandos dentro da sessão do Claude:',
-        m3Badge: 'CLONE MANUAL VIA GIT',
-        m3Title: 'Pasta Global ~/.claude',
-        m3Text: 'Clone diretamente na sua pasta global de skills para que todos os projetos da sua máquina tenham acesso à <code>game-feel-ui</code>:',
-        step2Title: 'Como Pedir para o Agente Melhorar seu Frontend',
-        step2Desc: 'Você não precisa decorar termos de jogos — seu agente ativa a <code>game-feel-ui</code> automaticamente sempre que você pede para deixar uma página mais <strong>dinâmica, fluida, atraente ou engajante</strong>. Copie qualquer prompt abaixo para testar:',
-        p1Tag: 'FLUXO A · AUDITAR E MELHORAR UI EXISTENTE',
-        p1Title: 'Detectar e Corrigir Interações Sem Vida',
-        p1Out: 'Escaneia os arquivos, calcula o Juice Score e aplica melhorias.',
-        p2Tag: 'FLUXO B · MELHORAR UM COMPONENTE',
-        p2Title: 'Adicionar Squash &amp; Stretch + Hitstop',
-        p2Out: 'Gera código 60fps em CSS/Framer Motion + som Web Audio.',
-        p3Tag: 'FLUXO C · PERDÃO DE UX (COYOTE TIME)',
-        p3Title: 'Trocar Modais Chatos e Corrigir Menus Hover',
-        p3Out: 'Elimina fechamentos acidentais de menus e popups bloqueantes.',
-        p4Tag: 'FLUXO D · CONTRATO DE DESIGN DO TIME',
-        p4Title: 'Gerar um Sistema de Tokens Calibrado',
-        p4Out: 'Salva variáveis CSS reutilizáveis em game-feel-system/MASTER.md.',
-        step3Title: 'Opcional: Rodar o Motor CLI Diretamente',
-        step3Desc: 'Por trás dos panos, a <code>game-feel-ui</code> possui um motor determinístico em Python 3 (zero dependências) que o agente chama sozinho — ou você pode rodar no terminal:',
-        step4Title: 'Perguntas Frequentes (FAQ)',
-        q1: 'Isso adiciona arquivos MP3/WAV ou pacotes npm pesados?',
-        a1: 'Não. Todo efeito sonoro é sintetizado em tempo real via Web Audio API nativa do navegador (0 KB de arquivos externos), e as animações usam apenas <code>transform</code> e <code>opacity</code>.',
-        q2: 'É seguro para aplicações corporativas / B2B SaaS?',
-        a2: 'Sim. A skill calibra a intensidade pelo tipo de produto — compressão sutil <code>scale(0.97)</code> + 160ms de Coyote Time para B2B SaaS, e molas mais expressivas para apps de consumidor ou jogos.',
-        q3: 'E usuários com sensibilidade a movimento?',
-        a3: 'Todo código gerado inclui obrigatoriamente <code>@media (prefers-reduced-motion: reduce)</code>, convertendo movimentos espaciais em transições suaves de opacidade.',
-        q4: 'Quais stacks de front-end são suportadas?',
-        a4: 'Todas as 11 principais stacks: React, Next.js, Framer Motion, Tailwind CSS, Vanilla CSS/JS, Vue 3, Svelte, Angular, SwiftUI, React Native e Flutter.'
-      }
-    };
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lang = btn.dataset.lang;
-        document.documentElement.lang = lang;
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.getAttribute('data-i18n');
-          if (i18n[lang][k]) el.innerHTML = i18n[lang][k];
-        });
-        playTriad(true);
+  <script defer src="./assets/shared.js"></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.GameFeelShared.initShared({
+        en: {
+          navSandbox: 'Sandbox',
+          navInstall: 'Install Guide',
+          eyebrow: 'Setup & Reference',
+          title: 'Install and use game-feel-ui',
+          lead: 'Works with Claude Code, Cursor, Codex, Windsurf, and Gemini CLI. Python 3.8+ standard library only—no external packages to install.',
+          backHome: '← Back to Live Sandbox',
+          step1Title: '1. Installation',
+          step1Sub: 'Pick the method that matches your coding agent.',
+          step2Title: '2. Ready-to-Use Prompts',
+          step2Sub: 'Copy one of these prompts into your agent once installed.',
+          step3Title: '3. CLI Commands & Calibration Dials',
+          step3Sub: 'All scripts run on Python 3.8+ standard library with zero external dependencies.',
+        },
+        pt: {
+          navSandbox: 'Sandbox',
+          navInstall: 'Guia de Instalação',
+          eyebrow: 'Instalação e Referência',
+          title: 'Como instalar e usar a game-feel-ui',
+          lead: 'Funciona no Claude Code, Cursor, Codex, Windsurf e Gemini CLI. Usa apenas a biblioteca padrão do Python 3.8+ — sem pacotes externos.',
+          backHome: '← Voltar para o Sandbox ao Vivo',
+          step1Title: '1. Instalação',
+          step1Sub: 'Escolha o método compatível com o seu agente de código.',
+          step2Title: '2. Prompts Prontos',
+          step2Sub: 'Copie um destes prompts no seu agente após instalar.',
+          step3Title: '3. Comandos CLI e Dials de Calibração',
+          step3Sub: 'Todos os scripts rodam na stdlib do Python 3.8+ sem dependências externas.',
+        },
       });
     });
   </script>
