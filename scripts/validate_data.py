@@ -1,23 +1,36 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Data Integrity Validator for game-feel-ui skill.
+Data Integrity & Single-Source-of-Truth Validator for game-feel-ui.
 Verifies:
   1. All configured domain and stack CSV files exist and parse cleanly.
   2. All search_cols and output_cols exist in each CSV header.
   3. Primary key ('No' and ID column) uniqueness.
   4. Cross-references:
-     - Every 'Recommended Mechanics' ID in app-profiles.csv resolves to a valid Mechanic ID in mechanics.csv.
-     - Every 'Mechanic Ref' in stacks/*.csv resolves to a valid Mechanic ID in mechanics.csv.
+     - Every 'Recommended Mechanics' ID in app-profiles.csv resolves in mechanics.csv.
+     - Every 'Mechanic Ref' in stacks/*.csv resolves in mechanics.csv.
      - Every Mechanic row defines a non-empty 'Reduced Motion Fallback'.
+     - Every ID in reasoning_contract.RULE_ACTIONS resolves in mechanics/components/audio CSVs.
+  5. data/catalog-summary.json counts match actual CSV row counts and stack count.
+  6. SKILL.md and .claude-plugin/plugin.json do not drift from actual mechanic counts.
 
 Exits 0 on success, 1 on any contract violation.
 """
 
 import csv
+import json
+import re
 import sys
 from pathlib import Path
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
 from core import CSV_CONFIG, DATA_DIR, STACK_COLS, STACK_CONFIG
+from reasoning_contract import RULE_ACTIONS
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def _read_csv(filepath: Path):
@@ -70,8 +83,11 @@ def validate_all() -> list:
                 problems.append(f"[{dom}] duplicate {id_col} '{val}'")
             seen_ids.add(val)
 
-    # Check Mechanic IDs and Reduced Motion Fallbacks
     mechanic_ids = {r.get("Mechanic ID", "").strip() for r in domain_rows.get("mechanics", [])}
+    component_ids = {r.get("Component ID", "").strip() for r in domain_rows.get("components", [])}
+    audio_ids = {r.get("Sound ID", "").strip() for r in domain_rows.get("audio", [])}
+
+    # Check Reduced Motion Fallbacks
     for r in domain_rows.get("mechanics", []):
         mid = r.get("Mechanic ID", "").strip()
         if not r.get("Reduced Motion Fallback", "").strip():
@@ -103,6 +119,61 @@ def validate_all() -> list:
             if mref and mref not in mechanic_ids:
                 problems.append(f"[stack:{stack}] unresolved Mechanic Ref '{mref}'")
 
+    # Check reasoning_contract.py cross-references
+    for cond, act in RULE_ACTIONS.items():
+        for mid in act.get("mechanics", []):
+            if mid not in mechanic_ids:
+                problems.append(f"[reasoning_contract:{cond}] unresolved mechanic '{mid}'")
+        for cid in act.get("components", []):
+            if cid not in component_ids:
+                problems.append(f"[reasoning_contract:{cond}] unresolved component '{cid}'")
+        for aid in act.get("audio", []):
+            if aid not in audio_ids:
+                problems.append(f"[reasoning_contract:{cond}] unresolved audio '{aid}'")
+
+    # Check data/catalog-summary.json counts
+    expected_counts = {
+        "mechanics": len(domain_rows.get("mechanics", [])),
+        "components": len(domain_rows.get("components", [])),
+        "audioHaptics": len(domain_rows.get("audio", [])),
+        "physicsCurves": len(domain_rows.get("physics", [])),
+        "appProfiles": len(domain_rows.get("profiles", [])),
+        "antiPatterns": len(domain_rows.get("anti-patterns", [])),
+        "stacks": len(STACK_CONFIG),
+    }
+    summary_path = DATA_DIR / "catalog-summary.json"
+    if not summary_path.exists():
+        problems.append("[catalog-summary.json] missing file")
+    else:
+        try:
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            counts = summary.get("counts", {})
+            for key, expected in expected_counts.items():
+                actual = counts.get(key)
+                if actual != expected:
+                    problems.append(
+                        f"[catalog-summary.json] count mismatch for '{key}': got {actual}, expected {expected}"
+                    )
+        except Exception as exc:
+            problems.append(f"[catalog-summary.json] invalid JSON: {exc}")
+
+    # Check SKILL.md and .claude-plugin/plugin.json for stale mechanic/component counts
+    mech_count = expected_counts["mechanics"]
+    comp_count = expected_counts["components"]
+    for rel in ("SKILL.md", ".claude-plugin/plugin.json"):
+        doc_path = REPO_ROOT / rel
+        if not doc_path.exists():
+            continue
+        text = doc_path.read_text(encoding="utf-8")
+        for m in re.finditer(r"\b(\d+)\s+mechanics\b", text, re.IGNORECASE):
+            val = int(m.group(1))
+            if val != mech_count:
+                problems.append(f"[{rel}] stale mechanic count '{val} mechanics' (actual: {mech_count})")
+        for m in re.finditer(r"\b(\d+)\s+component\s+recipes\b", text, re.IGNORECASE):
+            val = int(m.group(1))
+            if val != comp_count:
+                problems.append(f"[{rel}] stale component count '{val} component recipes' (actual: {comp_count})")
+
     return problems
 
 
@@ -112,5 +183,5 @@ if __name__ == "__main__":
         for item in issues:
             print(f"ERROR: {item}", file=sys.stderr)
         sys.exit(1)
-    print("OK: All game-feel-ui datasets and cross-references passed validation.")
+    print("OK: All game-feel-ui datasets, contracts, and catalog counts passed validation.")
     sys.exit(0)

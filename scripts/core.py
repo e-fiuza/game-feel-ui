@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Game Feel UI Core - BM25 search engine for Game Feel, Juiciness, Sensory UI,
-Forgiveness Mechanics, Physics Curves, Procedural Audio, and Stack Guidelines.
+Game Feel UI Core - BM25 search engine for Game Feel mechanics,
+component recipes, procedural audio, physics curves, app profiles,
+anti-patterns, and stack guidelines.
 Stdlib-only (zero external dependencies).
 """
 
@@ -10,6 +11,7 @@ import csv
 import difflib
 import re
 from collections import defaultdict
+from functools import lru_cache
 from math import log
 from pathlib import Path
 
@@ -21,71 +23,71 @@ CSV_CONFIG = {
         "file": "mechanics.csv",
         "search_cols": [
             "Mechanic ID", "Mechanic Name", "Game Dev Origin", "Category",
-            "Frequency Tier", "Keywords", "UI Equivalent", "Trigger", "When to Use"
+            "Frequency Tier", "Keywords", "UI Equivalent", "Trigger", "When to Use",
         ],
         "output_cols": [
             "Mechanic ID", "Mechanic Name", "Game Dev Origin", "Category",
             "Frequency Tier", "Intensity", "UI Equivalent", "Trigger",
             "Timing / Physics Spec", "CSS / JS Snippet", "When to Use",
-            "Anti-Patterns (Avoid)", "Reduced Motion Fallback", "Performance Notes"
+            "Anti-Patterns (Avoid)", "Reduced Motion Fallback", "Performance Notes",
         ],
     },
     "components": {
         "file": "components.csv",
         "search_cols": [
             "Component ID", "Component Name", "Frequency Tier", "Keywords",
-            "Anticipation (Wind-up)", "Impact (Activation)", "Forgiveness (Invisible Feel)"
+            "Anticipation (Wind-up)", "Impact (Activation)", "Forgiveness (Invisible Feel)",
         ],
         "output_cols": [
             "Component ID", "Component Name", "Frequency Tier", "Keywords",
             "Anticipation (Wind-up)", "Impact (Activation)", "Follow-Through (Settle)",
-            "Forgiveness (Invisible Feel)", "Audio & Haptic Pairing", "Code Recipe", "Avoid"
+            "Forgiveness (Invisible Feel)", "Audio & Haptic Pairing", "Code Recipe", "Avoid",
         ],
     },
     "audio": {
         "file": "audio-haptics.csv",
         "search_cols": [
-            "Sound ID", "Sound Name", "Category", "Keywords", "Best For", "Waveform / Synthesis"
+            "Sound ID", "Sound Name", "Category", "Keywords", "Best For", "Waveform / Synthesis",
         ],
         "output_cols": [
             "Sound ID", "Sound Name", "Category", "Waveform / Synthesis",
             "Frequency Envelope", "Duration", "Max Gain", "Haptic Pattern (ms)",
-            "Best For", "Web Audio JS Snippet", "Guardrails"
+            "Best For", "Web Audio JS Snippet", "Guardrails",
         ],
     },
     "physics": {
         "file": "physics-curves.csv",
         "search_cols": [
-            "Curve ID", "Curve Name", "Motion Archetype", "Keywords", "Best For"
+            "Curve ID", "Curve Name", "Motion Archetype", "Keywords", "Best For",
         ],
         "output_cols": [
             "Curve ID", "Curve Name", "Motion Archetype", "Recommended Duration",
             "CSS Easing / linear()", "Framer Motion Config", "GSAP Ease",
-            "Best For", "Avoid"
+            "Best For", "Avoid",
         ],
     },
     "profiles": {
         "file": "app-profiles.csv",
         "search_cols": [
-            "Profile ID", "Product Archetype", "Keywords", "Recommended Mechanics"
+            "Profile ID", "Product Archetype", "Keywords", "Recommended Mechanics",
         ],
         "output_cols": [
             "Profile ID", "Product Archetype", "Recommended Juice Budget",
             "High-Freq Tier Strategy", "Medium-Freq Tier Strategy",
             "Hero Moment Strategy", "Recommended Mechanics",
-            "Audio & Haptic Policy", "Avoid (Anti-Patterns)"
+            "Audio & Haptic Policy", "Avoid (Anti-Patterns)",
         ],
     },
     "anti-patterns": {
         "file": "anti-patterns.csv",
         "search_cols": [
             "Anti-Pattern ID", "Name", "Category", "Keywords",
-            "Symptom (What Goes Wrong)", "The Game-Feel Fix"
+            "Symptom (What Goes Wrong)", "The Game-Feel Fix",
         ],
         "output_cols": [
             "Anti-Pattern ID", "Name", "Category", "Severity",
             "Symptom (What Goes Wrong)", "Why Developers Do It",
-            "The Game-Feel Fix", "Code Bad vs Good"
+            "The Game-Feel Fix", "Code Bad vs Good",
         ],
     },
 }
@@ -114,7 +116,7 @@ STACK_COLS = {
     "search_cols": ["Category", "Guideline", "Description", "Do", "Don't", "Mechanic Ref"],
     "output_cols": [
         "Category", "Guideline", "Description", "Do", "Don't",
-        "Code Good", "Code Bad", "Severity", "Mechanic Ref"
+        "Code Good", "Code Bad", "Severity", "Mechanic Ref",
     ],
 }
 
@@ -220,11 +222,22 @@ class BM25:
         return list(self.idf.keys())
 
 
-def _load_csv(filepath: Path) -> list:
+@lru_cache(maxsize=32)
+def _load_csv_cached(filepath_str: str) -> tuple:
+    filepath = Path(filepath_str)
     if not filepath.exists():
-        return []
+        return ()
     with open(filepath, "r", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        return tuple(tuple(row.items()) for row in csv.DictReader(f))
+
+
+def _load_csv(filepath: Path) -> list:
+    cached = _load_csv_cached(str(filepath.resolve()))
+    return [dict(items) for items in cached]
+
+
+def _clamp_max_results(max_results: int) -> int:
+    return max(1, min(20, int(max_results)))
 
 
 def _suggest_terms(bm25: BM25, query: str, limit: int = 5) -> list:
@@ -291,6 +304,7 @@ def detect_domain(query: str):
 
 
 def search(query: str, domain: str = None, max_results: int = MAX_RESULTS) -> dict:
+    limit = _clamp_max_results(max_results)
     auto_detected = domain is None
     runner_up = None
     if domain is None:
@@ -311,7 +325,7 @@ def search(query: str, domain: str = None, max_results: int = MAX_RESULTS) -> di
     ranked = bm25.score(query)
 
     results = []
-    for idx, sc in ranked[:max_results]:
+    for idx, sc in ranked[:limit]:
         if sc <= 0:
             continue
         row = rows[idx]
@@ -330,6 +344,7 @@ def search(query: str, domain: str = None, max_results: int = MAX_RESULTS) -> di
 
 
 def search_stack(query: str, stack: str, max_results: int = MAX_RESULTS) -> dict:
+    limit = _clamp_max_results(max_results)
     if stack not in STACK_CONFIG:
         return {"error": f"Unknown stack '{stack}'. Valid: {', '.join(AVAILABLE_STACKS)}"}
 
@@ -344,15 +359,14 @@ def search_stack(query: str, stack: str, max_results: int = MAX_RESULTS) -> dict
     ranked = bm25.score(query)
 
     results = []
-    for idx, sc in ranked[:max_results]:
+    for idx, sc in ranked[:limit]:
         if sc <= 0:
             continue
         row = rows[idx]
         results.append({col: row.get(col, "") for col in STACK_COLS["output_cols"] if col in row})
 
-    # If query is generic (e.g. stack name itself) and returned 0 BM25 hits, return top rows
     if not results and query.strip().lower() in {stack, "all", "guidelines", "juice", "game feel"}:
-        for row in rows[:max_results]:
+        for row in rows[:limit]:
             results.append({col: row.get(col, "") for col in STACK_COLS["output_cols"] if col in row})
 
     return {

@@ -9,7 +9,6 @@ mechanics, component recipes, and sensory dial adjustments without polluting
 the LLM context window.
 """
 
-import json
 import re
 
 CONDITION_SIGNALS = {

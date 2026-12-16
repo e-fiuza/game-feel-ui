@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "skillName": "game-feel-ui",
-  "verifiedAt": "2026-10-20",
+  "verifiedAt": "2026-12-16",
   "counts": {
-    "mechanics": 29,
-    "components": 15,
-    "audioHaptics": 8,
+    "mechanics": 49,
+    "components": 23,
+    "audioHaptics": 11,
     "physicsCurves": 7,
     "appProfiles": 8,
     "antiPatterns": 8,
@@ -15,7 +15,7 @@
     "bm25-domain-search",
     "stack-specific-search",
     "game-feel-blueprint-generator",
-    "sensory-dials-juice-forgiveness-audio",
+    "calibration-dials-juice-forgiveness-audio",
     "static-codebase-auditor",
     "procedural-web-audio-synthesis"
   ]
