@@ -25,11 +25,11 @@
 
 ---
 
-When a character casts a spell in a well-made game, the projectile never just pops out of their hand on frame 0. The character leans back slightly (anticipation), fires with a brief recoil, the spell stretches in flight, and flattens on impact. Most players never consciously dissect those 120 milliseconds—they just notice the game feels responsive.
+When a character casts a spell in a well-made game, the projectile never just pops out of their hand on frame 0. The character leans back slightly (anticipation), fires with a brief recoil, the spell stretches in flight, and flattens on impact. Most players never consciously dissect those 120 milliseconds, they just notice the game feels responsive.
 
-Most web interfaces—especially vibe-coded ones—do the opposite: a click swaps state in `0ms`, or hides behind a generic `transition: all 0.3s ease`.
+Most web interfaces (especially vibe-coded ones) do the opposite: a click swaps state in `0ms`, or hides behind a generic `transition: all 0.3s ease`.
 
-**`game-feel-ui`** is an open-source agent skill (Claude Code, Cursor, Codex, Windsurf, Gemini CLI) that applies interaction techniques from game development to web and mobile UI—without turning serious software into distracting gamification.
+**`game-feel-ui`** is an open-source agent skill (Claude Code, Cursor, Codex, Windsurf, Gemini CLI) that applies interaction techniques from game development to web and mobile UI, without turning serious software into distracting gamification.
 
 ### What changes in practice
 
